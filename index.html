@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Charakterakte: Lena Sturm | Zirkus Absurdum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* --- Dunkelmodus (Standard) --- */
+            --primary-dark: #1a0a0a;
+            --primary-red: #8b0000;
+            --accent-gold: #d4af37;
+            --accent-cream: #f5e6c8;
+            --text-light: #f3ebd7; 
+            --text-muted: #c4b59d;
+            --card-bg: rgba(30, 15, 15, 0.95);
+            --border-color: rgba(212, 175, 55, 0.3);
+            --header-gradient: linear-gradient(135deg, rgba(139, 0, 0, 0.25), rgba(30, 15, 15, 0.8));
+            --highlight-bg: rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- Hell-Modus Variablen --- */
+        body.light-mode {
+            --primary-dark: #fdfbf7;
+            --primary-red: #8b0000;
+            --accent-gold: #b08d1e;
+            --accent-cream: #2c1810;
+            --text-light: #1a0a0a;
+            --text-muted: #594a42;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --border-color: rgba(176, 141, 30, 0.4);
+            --header-gradient: linear-gradient(135deg, rgba(139, 0, 0, 0.1), rgba(255, 255, 255, 0.8));
+            --highlight-bg: rgba(240, 235, 220, 0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Lato', Helvetica, Arial, sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.7;
+            transition: background 0.3s ease, color 0.3s ease;
+            padding-bottom: 5rem;
+            font-size: 16px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                radial-gradient(ellipse at top, rgba(139, 0, 0, 0.1) 0%, transparent 60%),
+                radial-gradient(ellipse at bottom, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: var(--card-bg);
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.8rem;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
+            -webkit-appearance: none; 
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 1rem; }
+        
+        /* --- Header --- */
+        header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .circus-title {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+        
+        .character-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            color: var(--accent-cream);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .character-role {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--primary-red);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+        
+        .character-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Collapsible Sections --- */
+        .section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .section-header {
+            background: var(--header-gradient);
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer; 
+            border-bottom: 1px solid transparent;
+            transition: background 0.3s ease;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .section.open .section-header {
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(139, 0, 0, 0.1);
+        }
+        
+        .header-content { display: flex; align-items: center; gap: 1rem; pointer-events: none; }
+        .section-icon { font-size: 1.5rem; }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .toggle-icon {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            pointer-events: none;
+        }
+
+        .section.open .toggle-icon { transform: rotate(180deg); }
+        
+        .section-content { 
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, opacity 0.4s ease, padding 0.4s ease;
+            cursor: auto; 
+        }
+
+        .section.open .section-content {
+            max-height: 5000px; 
+            opacity: 1;
+            padding: 1.5rem;
+        }
+        
+        /* --- Content Styles --- */
+        .essence-box {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(212, 175, 55, 0.1));
+            border-left: 4px solid var(--primary-red);
+            padding: 1.5rem;
+            font-size: 1.15rem;
+            font-style: italic;
+            line-height: 1.8;
+            margin: 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .text-content { font-size: 1.05rem; line-height: 1.9; }
+        
+        .trait-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        
+        .trait-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--highlight-bg);
+            border-left: 3px solid var(--accent-gold);
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .trait-icon { font-size: 1.3rem; flex-shrink: 0; }
+        .trait-label { font-weight: 700; color: var(--accent-cream); display: block; margin-bottom: 0.25rem; }
+        .trait-desc { font-size: 0.95rem; color: var(--text-muted); }
+        
+        .phrases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 0.75rem;
+        }
+        
+        .phrase-item {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            padding: 1rem 1rem 1rem 2rem;
+            background: var(--highlight-bg);
+            border: 1px solid var(--border-color);
+            color: var(--accent-cream);
+            position: relative;
+            border-radius: 4px;
+            letter-spacing: -0.5px;
+            word-break: break-word;
+        }
+        .phrase-item::before { content: '»'; position: absolute; left: 0.75rem; color: var(--accent-gold); font-weight: bold; }
+        
+        .relationship-item {
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            background: var(--highlight-bg);
+            border: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 1rem;
+            border-radius: 4px;
+        }
+        .relationship-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            border-right: 1px solid var(--border-color);
+            padding-right: 1rem;
+        }
+        .relationship-role {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: block;
+            margin-top: 0.25rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .mission-box {
+            background: rgba(139, 0, 0, 0.08);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+        .mission-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 0.5rem;
+        }
+        .mission-subtitle {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        .mission-list { list-style: none; padding-left: 0; }
+        .mission-list li { padding: 0.3rem 0 0.3rem 1.5rem; position: relative; }
+        .mission-list li::before { content: '◆'; position: absolute; left: 0; color: var(--accent-gold); font-size: 0.7rem; }
+        
+        /* Internal Secrets (Nested Accordion) */
+        .secret-box {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.2), rgba(139, 0, 0, 0.05));
+            border: 1px solid var(--border-color);
+            margin-bottom: 0.75rem;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .secret-inner-header {
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            transition: background 0.2s;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .secret-inner-header:hover { background: rgba(255, 255, 255, 0.07); }
+        .secret-number {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            pointer-events: none;
+        }
+        .secret-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-cream);
+            margin-top: 0.25rem;
+            pointer-events: none;
+        }
+        .secret-inner-content {
+            display: none;
+            padding: 1.25rem;
+            border-top: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.2);
+            cursor: auto; 
+        }
+        .secret-box.active .secret-inner-content { display: block; animation: slideDown 0.3s ease; }
+        .secret-box.active .secret-toggle-icon { transform: rotate(180deg); }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(139, 0, 0, 0.1));
+            border: 1px solid var(--accent-gold);
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 4px;
+        }
+        .highlight-box p { font-size: 1.1rem; font-style: italic; line-height: 1.8; }
+        
+        .play-tips { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .play-tip { display: flex; gap: 0.75rem; padding: 0.75rem; background: var(--highlight-bg); border-radius: 4px; align-items: center; }
+        .play-tip-icon { color: var(--accent-gold); font-size: 1.2rem; }
+        
+        .improv-example {
+            background: var(--highlight-bg);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--primary-red);
+        }
+        .improv-question { font-style: italic; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .improv-answer { color: var(--accent-cream); }
+        .improv-answer::before { content: '→ '; color: var(--accent-gold); }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .footer-circus {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+        .footer-tagline {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 600px) {
+            .relationship-item { grid-template-columns: 1fr; }
+            .relationship-name { border-right: none; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">☀️ Hell</button>
+
+    <div class="container">
+        <header>
+            <div class="circus-title">🎪 Zirkus Absurdum – Charakterakte 🎪</div>
+            <h1 class="character-name">Lena Sturm</h1>
+            <p class="character-role">Stuntfrau & Biker-Queen</p>
+            <div class="character-meta">
+                <span>📅 27 Jahre</span>
+                <span>⏱️ ~4 Jahre im Zirkus</span>
+            </div>
+        </header>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🧠</span>
+                    <h2 class="section-title">Deine persönliche Essenz</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="essence-box">
+                    Lena ist die furchtlose Biker-Queen mit einem dunklen Geheimnis: Sie hat eine massive Geschwindigkeits-Phobie. Sie ist eine Stunt-Diva mit Schraubenschlüssel – nach außen cool, schnell, frech und unkaputtbar. In Wahrheit ist ihr Mut eine sorgfältig konstruierte Illusion, zusammengehalten von Gaffer-Tape und Red Bull. Sie entscheidet Sicherheitsfragen nicht nach TÜV, sondern nach "Vibes" und Ritualen (das "Red-Bull-Orakel"). Paradox: Sie springt durch Feuer, aber fährt auf der Straße maximal 30 km/h, weil alles darüber sich wie Kontrollverlust anfühlt.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">📜</span>
+                    <h2 class="section-title">Deine Geschichte</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p class="text-content">
+                    Du kommst aus einer Familie von Adrenalin-Junkies (Vater Fallschirmspringer, Mutter Bergsteigerin). Du warst immer das schwarze Schaf – das Mädchen, das Angst hatte. Um nicht zu enttäuschen, hast du gelernt zu lügen und eine Fassade aus absoluter Coolness aufgebaut. Mit 23 bist du abgehauen und beim Zirkus gelandet, wo niemand deine Angst kannte. Hier wurdest du zur "Biker-Queen", die in Wahrheit nie schneller als 30 km/h fährt. <strong>Valentin</strong> war dein Mentor. Du dachtest, er sieht dein Talent. Heute weißt du: Er sah nur ein naives Opferlamm, das er manipulieren konnte. Er hat deinen Mut gegen dich verwendet.
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">⚡</span>
+                    <h2 class="section-title">Emotionales Profil</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="trait-grid">
+                    <div class="trait-item">
+                        <span class="trait-icon">🏍️</span>
+                        <div><span class="trait-label">Vibe-Entscheiderin</span><span class="trait-desc">Ignoriert TÜV und Fakten. Vertraut auf das "Bauchgefühl" und absurde Rituale.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">🐌</span>
+                        <div><span class="trait-label">Heimliche Phobie</span><span class="trait-desc">Angst vor Geschwindigkeit. Fährt max. 30 km/h, nutzt Lärm zur Täuschung.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">🥫</span>
+                        <div><span class="trait-label">Koffein-Junkie</span><span class="trait-desc">Lebt von Red Bull auf nüchternem Magen. Chronisch überdreht und wacklig.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">💃</span>
+                        <div><span class="trait-label">Pole-Dance-Tick</span><span class="trait-desc">Bei Stress räkelst du dich zwanghaft an vertikalen Stangen (unpassend).</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">🤥</span>
+                        <div><span class="trait-label">Naiv & Loyal</span><span class="trait-desc">Glaubt Menschen zu schnell, lässt sich manipulieren. Wenn enttäuscht: gnadenlos.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">🛠️</span>
+                        <div><span class="trait-label">Improvisations-Genie</span><span class="trait-desc">Hält alles mit Draht und "schönen Lügen" zusammen. "Ist noch dran, weiter geht's."</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">😡</span>
+                        <div><span class="trait-label">Gerechtigkeitswut</span><span class="trait-desc">Wenn du betrogen wirst, wirst du nicht traurig, sondern zur Furie.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">🕶️</span>
+                        <div><span class="trait-label">Fassade</span><span class="trait-desc">Deine Coolness ist ein Schild. Dahinter sitzt massive Versagensangst.</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🗣️</span>
+                    <h2 class="section-title">Deine Vorstellung</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p style="margin-bottom: 1rem; color: var(--accent-gold); font-weight: bold;">Das könntest du über dich in der ersten Runde sagen:</p>
+                <div class="essence-box" style="margin-bottom: 1rem; border-left-color: var(--accent-gold);">
+                    „Ich bin Lena Sturm. Stuntfrau. Ich bin die, die ‚Schafft sie schon‘ sagt, wenn alle anderen schon beten. Ich trink Red Bull wie Wasser, schlaf zu wenig und hab trotzdem den Stunt im Kopf. Und falls jemand glaubt, ich sei hier nur Deko mit Lederjacke: Ich kann euch schneller zerlegen als ihr ‚Sicherheitskonzept‘ sagen könnt.“
+                </div>
+                <p style="margin-bottom: 1rem; font-style: italic; color: var(--text-muted); font-size: 0.9rem;">
+                    Tritt selbstbewusst auf, spiele mit einem Werkzeug oder deiner Lederjacke. Wenn es emotional wird, drifte kurz ab und lehne dich an eine Stütze (Pole-Tick), bevor du wieder hart wirst.
+                </p>
+                <p style="margin-top: 1rem;"><strong>Zusätzliche Hinweise:</strong></p>
+                <ul class="mission-list" style="margin-top: 0.5rem;">
+                    <li>Nenne deinen Namen und deine Rolle</li>
+                    <li>Erwähne, dass der heutige Stunt extrem gefährlich ist</li>
+                    <li>Lass durchblicken, dass du niemandem mehr traust</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🔐</span>
+                    <h2 class="section-title">Deine 5 Geheimnisse</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p style="margin-bottom: 1rem; font-style: italic; opacity: 0.8;">Klicke auf die einzelnen Geheimnisse, um sie zu lesen:</p>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 1 – Das Mordmotiv</div>
+                            <div class="secret-title">„Der Todessprung – Versichert gegen das Überleben“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Valentin plante für die Gala den gefährlichsten Stunt der Geschichte: „Sprung durch den brennenden Ventilator“. Du hast zugesagt, weil du ihm vertrautest.</p>
+                        <p><strong>Der Verrat:</strong> Heute morgen um 09:58 Uhr hörtest du Valentin sagen: <em>„...wenn der Engel fällt, sind wir saniert. Und das Gehalt sparen wir uns auch.“</em></p>
+                        <p>Er hat nicht auf deinen Erfolg gewettet. Er hat eine <strong>Lebensversicherung</strong> auf dich abgeschlossen, datiert auf heute. Er hat fest eingeplant, dass du stirbst. Dein „Mentor“ wollte dich für Profit opfern.</p>
+                        <p><strong>Dein Motiv:</strong> Rache für den ultimativen Verrat und Selbstverteidigung.</p>
+                    </div>
+                </div>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 2 – Das Ablenkungsgeheimnis</div>
+                            <div class="secret-title">„Die Kabel-Sabotage (DIY Edition)“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Du warst unter Valentins geliebtem Sportwagen. Mit einem Seitenschneider. Du hast die Bremskabel durchtrennt.</p>
+                        <p>Du wolltest ihn nicht töten (zumindest nicht so). Du brauchtest dringend <strong>Ersatzteile</strong> (Draht), um deinen eigenen Auspuff festzubinden, weil dein Motorrad auseinanderfiel. Da du ein „Vibe-Entscheider“ bist, dachtest du: <em>„Passt schon, der fährt eh kaum.“</em></p>
+                        <p><strong>Das Problem:</strong> Es sieht aus wie ein eiskalter Mordversuch durch Manipulation der Bremsen.</p>
+                    </div>
+                </div>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 3 – Das peinliche Geheimnis</div>
+                            <div class="secret-title">„The Slow and the Spurious“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Du bist die Biker-Queen auf dem Plakat. Aber du hast <strong>panische Angst, schneller als 30 km/h</strong> zu fahren.</p>
+                        <p>Jeder deiner Stunts ist eine optische Täuschung mit viel Lärm und Nebel. Wenn du auf der Bühne schreist, ist das kein Adrenalin – es ist echte Todesangst, weil dir 25 km/h schon zu viel sind.</p>
+                        <p>Das ist dein wunder Punkt. Wenn das rauskommt, ist dein gesamtes Image und deine Karriere zerstört.</p>
+                    </div>
+                </div>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 4 – Kleines persönliches Geheimnis A</div>
+                            <div class="secret-title">„Panic at the Pole“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Pole Dance ist dein Hobby, aber es ist zu einem <strong>nervösen Tick</strong> geworden. Sobald du unter extremem Stress stehst oder angeschrien wirst, schaltet dein Gehirn in den „Pole-Modus“.</p>
+                        <p>Du fängst zwanghaft an, dich an jeder vertikalen Stange (Zeltstange, Stehlampe, Tischbein) zu räkeln. Nicht um zu verführen, sondern als körperliche Übersprungshandlung. Es ist dir unglaublich peinlich.</p>
+                    </div>
+                </div>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 5 – Kleines persönliches Geheimnis B</div>
+                            <div class="secret-title">„Das Red-Bull-Orakel“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Du ignorierst TÜV-Siegel. Dein ultimativer Sicherheitstest ist die <strong>Red-Bull-Diagnose</strong>.</p>
+                        <p>Du stellst eine volle Dose Red Bull auf eine Konstruktion. Wenn sie stehen bleibt: Sicher. Wenn sie kippt: Todesfalle. Heute morgen hast du die Dose auf den Träger gestellt. Sie schwankte, blieb aber stehen. Für dich war das der Beweis: <em>„Die Plattform ist sicher. Zumindest für heute.“</em></p>
+                        <p>Du weißt rational, dass das Wahnsinn ist, aber es fühlt sich „richtiger“ an als Mathe.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">👥</span>
+                    <h2 class="section-title">Deine Beziehungen</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="relationship-item">
+                    <div class="relationship-name">Valentin<span class="relationship-role">Das Opfer (Verräter)</span></div>
+                    <p class="relationship-desc">Früher dein Mentor, jetzt das Monster. Er wollte dich opfern für Geld. Du trauerst nicht um ihn, du bist wütend, dass er dich für dumm verkauft hat. Er hat dich als Risiko kalkuliert.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Celeste<span class="relationship-role">Leitung</span></div>
+                    <p class="relationship-desc">Sie ist nervig, aber deine beste Freundin hier (würdest du nie zugeben). Du respektierst, dass sie den Laden zusammenhält. Ihr Konflikt: Sie will Ordnung, du willst improvisieren.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Damian<span class="relationship-role">Trickbetrüger</span></div>
+                    <p class="relationship-desc">Ein Schleimer im Anzug. Du traust ihm zu, Valentins Spiel mitgetragen zu haben. Er redet sich immer raus. Du hasst Leute, die lächeln, während andere sterben könnten.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Jasper<span class="relationship-role">Bauchredner</span></div>
+                    <p class="relationship-desc">Der Klemmbrett-Tyrann. Du hast ihn „gefressen“. Er nervt dich, weil er oft Recht hat. Er sieht die Mängel, die du ignorierst. Du schwankst zwischen „Halt die Klappe“ und „Scheiße, er hat's gesehen“.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Malik<span class="relationship-role">Cyber-Mentalist</span></div>
+                    <p class="relationship-desc">Technik-Nerd. Arbeitet er überhaupt? Du misstraust seinem System-Gerede. Wenn Malik panisch wird, weißt du, dass wirklich was faul ist.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Sera<span class="relationship-role">Porzellanpuppe</span></div>
+                    <p class="relationship-desc">„Zu Puppe. Komische Frau.“ Sie ist unlesbar und das macht sie gefährlich. Du behältst sie im Auge.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Saphira<span class="relationship-role">Chaos-Entertainerin</span></div>
+                    <p class="relationship-desc">Dein Gegenteil. Sie muss entspannen. Du lachst über sie, aber wenn sie zu nah an deine echten Wunden kommt, wirst du scharf.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Ruben<span class="relationship-role">Fakir</span></div>
+                    <p class="relationship-desc">Er liegt auf Nägeln und schläft dabei ein. Das nennst du Professionalität – oder Lebensmüdigkeit. Du hältst ihn für langsam, spürst aber, dass er alles beobachtet.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Silas<span class="relationship-role">Clown</span></div>
+                    <p class="relationship-desc">Cooler Typ, aber anstrengend. Manchmal glaubst du, er hat den Durchblick, manchmal willst du ihn einfach nur als Ablenkung benutzen.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🎯</span>
+                    <h2 class="section-title">Deine Missionen</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="mission-box">
+                    <div class="mission-title">📢 Startmission: „Nicht der Engel“</div>
+                    <div class="mission-subtitle">In den ersten 15 Minuten</div>
+                    <p><strong>Aufgabe:</strong> Finde heraus, wer von dem Versicherungsbetrug oder dem Satz <em>„Engel fällt“</em> weiß. Sichere ein Indiz.</p>
+                    <p style="margin-top: 1rem;"><strong>Vorgehen:</strong></p>
+                    <ul class="mission-list">
+                        <li>Geh zu Damian: „Sag mir, was Valentin mit dir besprochen hat. Jetzt.“</li>
+                        <li>Geh zu Jasper: „Wenn du Mängel gesehen hast, sag’s mir. Und zwar ohne Theater.“</li>
+                        <li>Baue Druck auf, mach klar: Du lässt deinen Stunt heute nicht blind laufen.</li>
+                    </ul>
+                </div>
+
+                <div class="mission-box">
+                    <div class="mission-title">🔍 Dauermission: „Vibe-Safety-Ritual“</div>
+                    <div class="mission-subtitle">Mindestens 3x pro Runde</div>
+                    <p><strong>Aufgabe:</strong> Immer wenn jemand Sicherheit, Beweise oder Details will, führst du dein absurdes Ritual durch.</p>
+                    <p style="margin-top: 1rem;"><strong>Beispiele:</strong></p>
+                    <ul class="mission-list">
+                        <li>Klopfe zweimal gegen einen Gegenstand: „Passt schon.“</li>
+                        <li>Stell deine Red-Bull-Dose ab und beobachte sie.</li>
+                        <li>Richte deine Lederjacke und sag: „TÜV ist ein Mindset.“</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">💬</span>
+                    <h2 class="section-title">Standard-Sätze</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p style="margin-bottom: 1rem; color: var(--text-muted); font-style: italic;">Sätze für den Tough-Modus:</p>
+                <div class="phrases-grid">
+                    <div class="phrase-item">Schafft sie schon.</div>
+                    <div class="phrase-item">Ist noch dran, weiter geht's.</div>
+                    <div class="phrase-item">Das fühlt sich richtig an.</div>
+                    <div class="phrase-item">TÜV ist ein Mindset.</div>
+                    <div class="phrase-item">Gib mir zwei Minuten und ’nen Seitenschneider.</div>
+                    <div class="phrase-item">Ich sterb nicht für eure Show.</div>
+                    <div class="phrase-item">Klopf zweimal. Dann weißt du’s.</div>
+                    <div class="phrase-item">Langsam ankommen ist besser als schnell sterben.</div>
+                    <div class="phrase-item">[Rollt mit den Augen]</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🎭</span>
+                    <h2 class="section-title">Wie du spielst</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Du bittest nicht, du machst Ansagen. Du bist kompetent, aber innerlich ein Wrack.</p>
+                <div class="play-tips">
+                    <div class="play-tip"><span class="play-tip-icon">📢</span><span>Sprich nicht in Fragen, sondern in Fakten („Das ist so.“).</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">🥫</span><span>Nutze Requisiten: Red Bull Dose, Werkzeug, Gurt.</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">😠</span><span>Wenn du Angst hast: Werde wütend. Das ist dein Schutzschild.</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">💃</span><span>Wenn’s eng wird: Kurz „Pole-Modus“ (an Stange lehnen), dann wieder hart werden.</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">👀</span><span>Kommentiere Details an der Einrichtung („Der Knoten hält nie.“).</span></div>
+                </div>
+                <p style="margin-top: 1.5rem; font-weight: 600; color: var(--accent-gold);">Übergeordnetes Ziel: Nicht sterben, nicht benutzt werden – und denjenigen finden, der an deinen Stricken zieht.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">💡</span>
+                    <h2 class="section-title">Improvisationsregeln</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="highlight-box" style="margin-bottom: 1.5rem;">
+                    <p><strong>Regel bei Konfrontation:</strong> Erst abwehren mit Coolness („Quatsch“), dann kurz Riss zeigen (1 ehrlicher Satz), dann sofort wieder Kontrolle übernehmen.</p>
+                </div>
+                <div class="improv-example">
+                    <div class="improv-question">„Warum warst du am Auto mit Werkzeug?“</div>
+                    <div class="improv-answer">„Weil ich Dinge repariere. Und manche Menschen verdienen ’ne Reparatur mit dem Seitenschneider.“</div>
+                </div>
+                <div class="improv-example">
+                    <div class="improv-question">„Hast du Valentin bedroht?“</div>
+                    <div class="improv-answer">„Ich hab ihm gesagt, dass ich nicht sterbe. Wenn er das als Drohung hört, ist das sein Problem.“</div>
+                </div>
+                <div class="improv-example">
+                    <div class="improv-question">„Warum klopfst du immer überall drauf?“</div>
+                    <div class="improv-answer">„Weil Material nicht lügt. Menschen schon.“</div>
+                </div>
+                <div class="improv-example">
+                    <div class="improv-question">„Du wirkst nervös. Hast du Angst?“</div>
+                    <div class="improv-answer">„Ich hab keinen Bock auf Dummschäden. Angst ist was für Leute ohne Plan.“</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">⭐</span>
+                    <h2 class="section-title">Final Reminder</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="highlight-box">
+                    <p>Lena ist kein reines Action-Girl. Sie ist ein Mensch, der sich Mut erarbeitet hat – und der gerade merkt, dass Mut ausgenutzt werden kann.</p>
+                    <p style="margin-top: 1rem;">Ihr Kern ist <strong>Stolz</strong>. Wenn du sie klein machst, wird sie gefährlich. Wenn du sie ernst nimmst, kann sie dein stärkster Verbündeter sein. Und wenn du sie als Opfer einplanst, lernst du, wie sich eine Stuntfrau anfühlt, die nicht mehr spielt.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-circus">🎪 Zirkus Absurdum 🎪</div>
+            <div class="footer-tagline">Das Krimi-Dinner wartet auf dich</div>
+        </footer>
+    </div>
+
+    <script>
+        // SCRIPT FÜR INTERAKTIVITÄT
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            document.addEventListener('click', function(e) {
+
+                // 1. Check: Wurde ein Haupt-Section-Header geklickt?
+                const sectionHeader = e.target.closest('.section-header');
+                
+                // 2. Check: Wurde ein Geheimnis-Header geklickt?
+                const secretHeader = e.target.closest('.secret-inner-header');
+
+                // Logik für Geheimnisse (muss vor Sektion kommen)
+                if (secretHeader) {
+                    const box = secretHeader.closest('.secret-box');
+                    if (box) {
+                        box.classList.toggle('active');
+                        e.stopPropagation(); 
+                        return;
+                    }
+                }
+
+                // Logik für Haupt-Sektionen
+                if (sectionHeader) {
+                    const section = sectionHeader.closest('.section');
+                    if (section) {
+                        section.classList.toggle('open');
+                    }
+                }
+            });
+        });
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeBtn');
+            body.classList.toggle('light-mode');
+
+            if (body.classList.contains('light-mode')) {
+                btn.textContent = '🌙 Dunkel';
+            } else {
+                btn.textContent = '☀️ Hell';
+            }
+        }
+    </script>
+</body>
+</html>
